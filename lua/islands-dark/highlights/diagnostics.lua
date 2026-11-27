@@ -5,6 +5,7 @@ local M = {}
 --- @return theme.Highlights
 function M.get(c)
 	return {
+		DiagnosticDeprecated = { sp = c.fg, strikethrough = true },
 		DiagnosticError = { fg = c.error },
 		DiagnosticFloatingError = { fg = c.error, bg = c.none },
 		DiagnosticFloatingHint = { fg = c.hint, bg = c.none },
