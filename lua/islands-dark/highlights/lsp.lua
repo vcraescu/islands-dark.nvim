@@ -16,6 +16,7 @@ function M.get()
 		["@lsp.type.macro"] = { link = "Macro" },
 		["@lsp.type.method"] = { link = "@function.call" },
 		["@lsp.type.property"] = {},
+		["@lsp.type.string"] = {},
 		["@lsp.type.struct"] = { link = "@type.definition" },
 		["@lsp.typemod.class.declaration"] = { link = "@type.definition" },
 		["@lsp.typemod.enum.declaration"] = { link = "@type.definition" },
