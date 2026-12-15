@@ -15,6 +15,7 @@ function M.get(c, config)
 		["@attribute.builtin"] = { link = "@attribute" },
 		["@boolean"] = { link = "Boolean" },
 		["@character"] = { link = "Character" },
+		["@character.printf"] = { link = "@string.escape" },
 		["@character.special"] = { link = "SpecialChar" },
 		["@class"] = { link = "@type" },
 		["@comment"] = { link = "Comment" },
