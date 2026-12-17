@@ -1,36 +1,36 @@
 ; extends
 
-; The printf parser reads the Go verb "%w" as a C size prefix.
+; The printf parser reads the Go verbs "%w" and "%t" as C size prefixes.
 ; It then includes the text up to the next letter in the same format node.
 ((format
   (size) @_size
   (type) @string) @_format
-  (#eq? @_size "w")
-  (#lua-match? @_format "^%%w[^%w]")
+  (#any-of? @_size "w" "t")
+  (#lua-match? @_format "^%%[wt][^%w]")
   (#set! priority 101))
 
 ((format
   (size) @_size
   (ERROR) @string) @_format
-  (#eq? @_size "w")
-  (#lua-match? @_format "^%%w[^%w]")
+  (#any-of? @_size "w" "t")
+  (#lua-match? @_format "^%%[wt][^%w]")
   (#set! priority 101))
 
-; A second verb after "%w", as in "%w: %s"
+; A second verb after "%w" or "%t", as in "%w: %s"
 ((format
   (size) @_size
   (type) @character) @_format
-  (#eq? @_size "w")
-  (#lua-match? @_format "^%%w[^%w].*%%%a$")
+  (#any-of? @_size "w" "t")
+  (#lua-match? @_format "^%%[wt][^%w].*%%%a$")
   (#set! priority 102))
 
 ((ERROR
   "%" @character .)
   (#set! priority 102))
 
-; More than one "%w", as in "%w: %w"
+; More than one "%w" or "%t", as in "%w: %t"
 (ERROR
   "%" @character
   .
   (size) @character @_size
-  (#eq? @_size "w"))
+  (#any-of? @_size "w" "t"))
